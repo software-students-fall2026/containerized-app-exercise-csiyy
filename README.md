@@ -58,10 +58,11 @@ docker compose up --build -d
 
 # Database
 Our app uses **MongoDB 8.0** for the images, the images metadata, and the results of the color analysis. We have split our database into 2 collections:
+
 | Collection | Purpose |
 |---|---|---|
-| `photos` | `stores uploaded photos and their status` |
-| `colors` | `stores the top 5 colors analyzed from the photos` | 
+| `photos` | stores uploaded photos and their status |
+| `colors` | stores the top 5 colors analyzed from the photos | 
 
 The machine learning client will montior the photos collecton for new images. Once that happens and an image is being processed, the color analysis results get stored in the colors collection. 
 
