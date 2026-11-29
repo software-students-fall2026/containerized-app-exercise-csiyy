@@ -1,8 +1,13 @@
-<!DOCTYPE html> 
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Color Dashboard - Loading</title>
     <link rel="stylesheet" href="waiting.css">
+    {% if image_id %}
+    <script src="waiting.js" defer></script>
+    {% endif %}
 </head>
 
 <body>
@@ -12,13 +17,15 @@
         <h1>Color Dashboard</h1>
 
         {% if image_id %}
-        <h2>Analyzing Your Photo...</h2>
+        <h2 id="waiting-title">Analyzing Your Photo...</h2>
 
-        <p>Please wait while we find your top 5 colors!</p>
+        <p id="waiting-message" role="status">Please wait while we find your top 5 colors!</p>
 
-        <div class="loader"></div>
+        <div class="loader" id="loader"></div>
 
-        <p>This may take a few seconds.</p>
+        <p id="waiting-note">This may take a few seconds.</p>
+
+        <a id="back-link" href="{{ url_for('webcam') }}" hidden>Back to the camera</a>
         {% else %}
         <h2>No photo to analyze</h2>
         <a href="{{ url_for('webcam') }}">Back to the camera</a>
