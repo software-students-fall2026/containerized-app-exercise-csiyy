@@ -1,6 +1,6 @@
-[![Web App CI](https://github.com/software-students-fall2026/containerized-app-exercise-csiyy/actions/workflows/web-app-ci.yml/badge.svg?branch=main)](https://github.com/software-students-fall2026/containerized-app-exercise-csiyy/actions/workflows/web-app-ci.yml)
+[![Web App CI](https://github.com/software-students-fall2026/containerized-app-exercise-csiyy/actions/workflows/web-app-tests.yml/badge.svg?branch=main)](https://github.com/software-students-fall2026/containerized-app-exercise-csiyy/actions/workflows/web-app-tests.yml)
 
-[![ML Client CI](https://github.com/software-students-fall2026/containerized-app-exercise-csiyy/actions/workflows/machine-learning-client-ci.yml/badge.svg?branch=main)](https://github.com/software-students-fall2026/containerized-app-exercise-csiyy/actions/workflows/machine-learning-client-ci.yml)
+[![ML Client CI](https://github.com/software-students-fall2026/containerized-app-exercise-csiyy/actions/workflows/mle-tests.yml/badge.svg?branch=main)](https://github.com/software-students-fall2026/containerized-app-exercise-csiyy/actions/workflows/mle-tests.yml)
 
 ![Lint-free](https://github.com/software-students-fall2026/containerized-app-exercise-csiyy/actions/workflows/lint.yml/badge.svg)
 
