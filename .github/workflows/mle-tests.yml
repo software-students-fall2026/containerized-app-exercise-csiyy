@@ -19,6 +19,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Build ML client image
+        run: docker build --tag sonder-ml-client:ci .
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
