@@ -1,0 +1,36 @@
+"""Fixtures for Flask routes with isolated MongoDB calls."""
+
+import os
+from importlib import import_module
+from unittest.mock import MagicMock, Mock, patch
+
+import pytest
+
+
+@pytest.fixture(scope="session", name="mongo_client")
+def mongo_client_fixture():
+    """Provide a MongoDB client without a network connection."""
+    client = MagicMock()
+    client.__getitem__.return_value = {"photos": Mock(), "colors": Mock()}
+    return client
+
+
+@pytest.fixture(scope="session", name="app")
+def app_fixture(mongo_client):
+    """Expose the real Flask app to pytest-flask."""
+    config = {"MONGO_URI": "mongodb://localhost:27017", "MONGO_DB": "web-app-tests"}
+    with (
+        patch.dict(os.environ, config),
+        patch("pymongo.MongoClient", return_value=mongo_client),
+    ):
+        application = import_module("app").app
+    application.config["TESTING"] = True
+    return application
+
+
+@pytest.fixture
+def photo_collection(mongo_client):
+    """Reset the mocked photo collection between tests."""
+    collection = mongo_client["web-app-tests"]["photos"]
+    collection.reset_mock(return_value=True, side_effect=True)
+    return collection
