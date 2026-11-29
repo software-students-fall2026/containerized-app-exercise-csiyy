@@ -19,6 +19,9 @@ def get_photo(image_id):
 def save_photo(image):
     """Save a photo to MongoDB."""
     image_data = image.read()
+    if not image_data:
+        return None
+
     photo = {
         "filename": image.filename,
         "image": Binary(image_data),

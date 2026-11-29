@@ -1,9 +1,26 @@
 """Flask web application for capturing and managing photos."""
 
-from flask import Flask, request, Response, render_template, send_from_directory
+from flask import (
+    Flask,
+    Response,
+    redirect,
+    render_template,
+    request,
+    send_from_directory,
+    url_for,
+)
+from colors import get_analysis_status, get_color_results
 from photos import get_photo, save_photo, delete_photo
 
 app = Flask(__name__, template_folder=".")
+
+PAGE_ASSETS = "capture.css,capture.js,waiting.css,waiting.js,results.css,results.js"
+
+
+@app.get("/")
+def home():
+    """Send visitors to the camera page."""
+    return redirect(url_for("webcam"))
 
 
 @app.get("/webcam")
@@ -12,22 +29,40 @@ def webcam():
     return render_template("capture.html")
 
 
-@app.get("/<any(capture.css,capture.js):filename>")
-def webcam_asset(filename):
-    """Serve webcam CSS and JavaScript files."""
+@app.get(f"/<any({PAGE_ASSETS}):filename>")
+def page_asset(filename):
+    """Serve the CSS and JavaScript for each page."""
     return send_from_directory(app.template_folder, filename)
 
 
 @app.get("/waiting")
 def waiting():
     """Render the waiting page."""
-    return render_template("waiting.html")
+    return render_template("waiting.html", image_id=request.args.get("image_id", ""))
 
 
 @app.get("/results")
 def results():
     """Render the results page."""
-    return render_template("results.html")
+    return render_template("results.html", image_id=request.args.get("image_id", ""))
+
+
+@app.get("/status/<image_id>")
+def status(image_id):
+    """Report whether the machine learning client has analyzed a photo."""
+    analysis_status = get_analysis_status(image_id)
+    if analysis_status is None:
+        return {"error": "Photo not found"}, 404
+    return {"image_id": image_id, "status": analysis_status}, 200
+
+
+@app.get("/colors/<image_id>")
+def colors(image_id):
+    """Return the dominant colors found in a photo."""
+    color_results = get_color_results(image_id)
+    if color_results is None:
+        return {"error": "Colors not found"}, 404
+    return {"image_id": image_id, "colors": color_results}, 200
 
 
 @app.route("/upload", methods=["POST"])

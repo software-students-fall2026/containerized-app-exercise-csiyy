@@ -20,5 +20,16 @@ services:
       mongodb:
         condition: service_healthy
 
+  machine-learning-client:
+    build: ./machine-learning-client
+    init: true
+    restart: on-failure
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/
+      MONGO_DB: sonder
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
 volumes:
   mongo-data:
