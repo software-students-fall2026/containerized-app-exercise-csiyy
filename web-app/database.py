@@ -13,7 +13,7 @@ if not MONGO_URI:
 client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
 client.admin.command("ping")
 
-db = client[os.getenv("MONGO_DB", "sonder")]
+db = client[os.getenv("MONGO_DB", "webcam_color_dashboard")]
 
 photos_collection = db["photos"]
 colors_collection = db["colors"]

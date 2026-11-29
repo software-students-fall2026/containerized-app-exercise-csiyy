@@ -38,7 +38,7 @@ def main():
         raise SystemExit("MONGO_URI environment variable is required")
 
     with MongoClient(mongo_uri, serverSelectionTimeoutMS=5000) as client:
-        database = client[os.getenv("MONGO_DB", "sonder")]
+        database = client[os.getenv("MONGO_DB", "webcam_color_dashboard")]
         photos, colors = database["photos"], database["colors"]
         while True:
             if not process_next_photo(photos, colors):

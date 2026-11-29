@@ -76,7 +76,7 @@ def main():
     if not mongo_uri:
         parser.error("MONGO_URI environment variable is required")
 
-    database_name = os.getenv("MONGO_DB", "sonder")
+    database_name = os.getenv("MONGO_DB", "webcam_color_dashboard")
 
     with MongoClient(mongo_uri, serverSelectionTimeoutMS=5000) as client:
         database = client[database_name]
