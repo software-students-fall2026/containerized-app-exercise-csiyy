@@ -8,11 +8,12 @@
 
     <title>Color Dashboard - Results</title>
     <link rel="stylesheet" href="results.css">
+    <script src="results.js" defer></script>
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="container" data-image-id="{{ image_id }}">
 
         <h1>Color Dashboard</h1>
 
@@ -30,7 +31,7 @@
             Click on a color to copy its HEX code.
         </p>
 
-        <button id="capture-again">
+        <button id="capture-again" type="button">
             Capture Another Photo
         </button>
 

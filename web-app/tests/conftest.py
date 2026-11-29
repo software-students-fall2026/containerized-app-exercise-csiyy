@@ -34,3 +34,11 @@ def photo_collection(mongo_client):
     collection = mongo_client["web-app-tests"]["photos"]
     collection.reset_mock(return_value=True, side_effect=True)
     return collection
+
+
+@pytest.fixture
+def color_collection(mongo_client):
+    """Reset the mocked color collection between tests."""
+    collection = mongo_client["web-app-tests"]["colors"]
+    collection.reset_mock(return_value=True, side_effect=True)
+    return collection
