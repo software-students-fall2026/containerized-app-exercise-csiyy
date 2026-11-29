@@ -31,7 +31,7 @@ jobs:
         run: pipenv sync --dev
 
       - name: Run tests with coverage
-        run: pipenv run coverage run --source=color_detection -m pytest
+        run: pipenv run coverage run --source=color_detection,color_naming,process_image -m pytest
 
       - name: Check minimum coverage
         run: pipenv run coverage report -m --fail-under=80
