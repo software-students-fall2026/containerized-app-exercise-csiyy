@@ -1,3 +1,5 @@
+"""Handle user account registration."""
+
 from flask import Blueprint, request, redirect, flash
 from werkzeug.security import generate_password_hash
 from pymongo.errors import DuplicateKeyError
@@ -9,6 +11,7 @@ register_bp = Blueprint("registration", __name__)
 
 @register_bp.route("/api/register", methods=["POST"])
 def register_user():
+    """Validate registration details and create a new user account."""
     username = request.form.get("username", "").strip()
     email = request.form.get("email", "").strip().lower()
     password = request.form.get("password", "")
@@ -21,12 +24,9 @@ def register_user():
         flash("Password minimum is 8 characters", "error")
         return redirect("/register")
 
-    existing_user = users_collection.find_one({
-        "$or": [
-            {"username": username},
-            {"email": email}
-        ]
-    })
+    existing_user = users_collection.find_one(
+        {"$or": [{"username": username}, {"email": email}]}
+    )
 
     if existing_user:
         flash("Username or email is already registered", "error")
@@ -35,7 +35,7 @@ def register_user():
     user_doc = {
         "username": username,
         "email": email,
-        "password_hash": generate_password_hash(password)
+        "password_hash": generate_password_hash(password),
     }
 
     try:
