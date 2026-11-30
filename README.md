@@ -44,6 +44,7 @@ cd containerized-app-exercise-csiyy
 export SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
 ```
 The secret key must be set in each new terminal session before running Docker Compose commands. Do not commit your secret key to GitHub.
+
 5. Compose the containers and build the application
 ```bash
 docker compose up --build -d
