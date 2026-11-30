@@ -1,5 +1,7 @@
 """Flask web application for capturing and managing photos."""
 
+import os
+
 from flask import (
     Flask,
     Response,
@@ -11,10 +13,15 @@ from flask import (
 )
 from colors import get_analysis_status, get_color_results
 from photos import get_photo, save_photo, delete_photo
+from registration import register_bp
 
 app = Flask(__name__, template_folder=".")
+app.secret_key = os.environ["SECRET_KEY"]
+app.register_blueprint(register_bp)
 
-PAGE_ASSETS = "capture.css,capture.js,waiting.css,waiting.js,results.css,results.js"
+PAGE_ASSETS = (
+    "capture.css,capture.js,waiting.css,waiting.js,results.css,results.js,register.css"
+)
 
 
 @app.get("/")
@@ -27,6 +34,12 @@ def home():
 def webcam():
     """Render the webcam capture page."""
     return render_template("capture.html")
+
+
+@app.get("/register")
+def register():
+    """Render the registration page."""
+    return render_template("register.html")
 
 
 @app.get(f"/<any({PAGE_ASSETS}):filename>")

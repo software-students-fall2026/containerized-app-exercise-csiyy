@@ -27,6 +27,7 @@ The web app has 3 containers that work together to get the app running:
 - [***Docker Desktop***](https://www.docker.com/products/docker-desktop/) is installed on your device
 - You have [***Git***](https://git-scm.com/install/) 
 - A ***webcam***
+- **Python 3** is installed on your device
 
 # Instructions to Configure
 1. Clone the repository
@@ -38,11 +39,18 @@ git clone https://github.com/software-students-fall2026/containerized-app-exerci
 cd containerized-app-exercise-csiyy
 ```
 3. Open Docker Desktop to have it running
-4. Compose the containers and build the application
+4. Generate a Flask secret key to securely manage sessions and display registration success and error messages.
+```bash
+export SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+```
+The secret key must be set in each new terminal session before running Docker Compose commands. Do not commit your secret key to GitHub.
+
+5. Compose the containers and build the application
 ```bash
 docker compose up --build -d
 ```
-5. Go to http://localhost:5001/webcam in your web browser and the webapp will be running
+6. Go to http://localhost:5001/webcam in your web browser and the webapp will be running
+7. To create an account, go to http://localhost:5001/register.
 
 # Instructions for the Webapp
 1. Go to http://localhost:5001/webcam in your web browser
@@ -57,12 +65,13 @@ docker compose up --build -d
 10. You can click the **Capture Another Photo** button to repeat the process
 
 # Database
-Our app uses **MongoDB 8.0** for the images, the images metadata, and the results of the color analysis. We have split our database into 2 collections:
+Our app uses **MongoDB 8.0** for the images, the images metadata, color analysis results, and registered user accounts. We have split our database into 3 collections:
 
 | Collection | Purpose |
 |---|---|---|
 | `photos` | stores uploaded photos and their status |
 | `colors` | stores the top 5 colors analyzed from the photos | 
+| `users` | stores registered usernames, emails, and securely hashed passwords |
 
 The machine learning client will montior the photos collecton for new images. Once that happens and an image is being processed, the color analysis results get stored in the colors collection. 
 
@@ -73,6 +82,7 @@ MongoDB runs in its own Docker container using the official MongoDB image from D
 |---|---|---|
 | `MONGO_URI` | `mongodb://mongodb:27017/` | MongoDB connection address |
 | `MONGO_DB` | `webcam_color_dashboard` | Name of the database |
+| `SECRET_KEY` | Randomly generated key | Secures Flask sessions and enables flash messages |
 
 # Workflows
 We used 3 workflows to build and test the application:
