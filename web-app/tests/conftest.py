@@ -11,14 +11,22 @@ import pytest
 def mongo_client_fixture():
     """Provide a MongoDB client without a network connection."""
     client = MagicMock()
-    client.__getitem__.return_value = {"photos": Mock(), "colors": Mock()}
+    client.__getitem__.return_value = {
+        "photos": Mock(),
+        "colors": Mock(),
+        "users": Mock(),
+    }
     return client
 
 
 @pytest.fixture(scope="session", name="app")
 def app_fixture(mongo_client):
     """Expose the real Flask app to pytest-flask."""
-    config = {"MONGO_URI": "mongodb://localhost:27017", "MONGO_DB": "web-app-tests"}
+    config = {
+        "MONGO_URI": "mongodb://localhost:27017",
+        "MONGO_DB": "web-app-tests",
+        "SECRET_KEY": "test-only-secret-key",
+    }
     with (
         patch.dict(os.environ, config),
         patch("pymongo.MongoClient", return_value=mongo_client),
