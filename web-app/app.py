@@ -34,13 +34,12 @@ PAGE_ASSETS = (
     "results.css,results.js,register.css,login.css"
 )
 
+
 @login_manager.user_loader
 def load_user(user_id):
     """Load a user from MongoDB using their ID."""
     try:
-        user = users_collection.find_one(
-            {"_id": ObjectId(user_id)}
-        )
+        user = users_collection.find_one({"_id": ObjectId(user_id)})
     except (InvalidId, TypeError):
         return None
 

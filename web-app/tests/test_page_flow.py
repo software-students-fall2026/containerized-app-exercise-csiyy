@@ -2,7 +2,6 @@
 
 import pytest
 from bson import ObjectId
-from database import users_collection
 
 IMAGE_ID = "507f1f77bcf86cd799439011"
 
@@ -16,6 +15,8 @@ def test_home_redirects_to_login(client):
 
 def test_login_page_rejects_invalid_credentials(client):
     """Reject login attempts with invalid credentials."""
+    from database import users_collection
+
     users_collection.find_one.return_value = None
 
     response = client.post(
@@ -43,8 +44,6 @@ def test_logout(client):
         ("/results.js", b"loadColors"),
     ],
 )
-
-
 def test_serves_flow_assets(client, path, content):
     """Serve the scripts and styles the linked pages need."""
     response = client.get(path)
