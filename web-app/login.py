@@ -4,8 +4,9 @@ from flask import Blueprint, redirect, render_template, request, url_for
 from flask_login import UserMixin, login_user, logout_user
 from werkzeug.security import check_password_hash
 
-"""Represent a logged-in application user."""
 class LoginUser(UserMixin): 
+    """Represent a logged-in application user."""
+    
     def __init__(self, doc):
         """Initialize a user from a database document."""
         self.id = str(doc["_id"])

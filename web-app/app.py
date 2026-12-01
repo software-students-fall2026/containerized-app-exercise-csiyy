@@ -11,18 +11,38 @@ from flask import (
     redirect,
     url_for,
 )
+from flask_login import LoginManager
+
 from colors import get_analysis_status, get_color_results
 from photos import get_photo, save_photo, delete_photo
 from registration import register_bp
+from bson import ObjectId
+from database import users_collection
+from login import LoginUser, login_bp
 
 app = Flask(__name__, template_folder=".")
 app.secret_key = os.environ["SECRET_KEY"]
+login_manager = LoginManager()
+login_manager.init_app(app)
+login_manager.login_view = "login.login"
 app.register_blueprint(register_bp)
+app.register_blueprint(login_bp)
 
 PAGE_ASSETS = (
     "capture.css,capture.js,waiting.css,waiting.js,results.css,results.js,register.css, login.css"
 )
 
+@login_manager.user_loader
+def load_user(user_id):
+    """Load a user from MongoDB using their ID."""
+    try:
+        user = users_collection.find_one(
+            {"_id": ObjectId(user_id)}
+        )
+    except Exception:
+        return None
+
+    return LoginUser(user) if user else None
 
 @app.get("/")
 def home():

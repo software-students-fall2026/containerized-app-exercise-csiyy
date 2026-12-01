@@ -1,4 +1,5 @@
 """Fixtures for Flask routes with isolated MongoDB calls."""
+# pylint: disable=redefined-outer-name
 
 import os
 from importlib import import_module
