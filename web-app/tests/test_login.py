@@ -1,14 +1,13 @@
 """Tests for user login and logout functionality."""
-
-from unittest.mock import patch, Mock
+# pylint: disable=import-outside-toplevel
 
 from werkzeug.security import generate_password_hash
-
-from login import LoginUser
 
 
 def test_login_user_initialization():
     """Test that a login user receives the correct ID."""
+    from login import LoginUser
+
     user = LoginUser({"_id": "12345"})
 
     assert user.id == "12345"
@@ -116,4 +115,3 @@ def test_logout(client):
 
     assert response.status_code == 302
     assert response.location.endswith("/login")
-    

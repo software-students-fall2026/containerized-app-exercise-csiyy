@@ -3,13 +3,17 @@
 from flask import Blueprint, redirect, render_template, request, url_for
 from flask_login import UserMixin, login_user, logout_user
 from werkzeug.security import check_password_hash
+from database import users_collection
 
-class LoginUser(UserMixin): 
+class LoginUser(UserMixin):
     """Represent a logged-in application user."""
-    
+
     def __init__(self, doc):
         """Initialize a user from a database document."""
         self.id = str(doc["_id"])
+    def get_id(self):
+        """Return the user's ID."""
+        return self.id
 
 login_bp = Blueprint('login', __name__)
 
@@ -18,7 +22,6 @@ login_bp = Blueprint('login', __name__)
 @login_bp.post("/login.html")
 def login_submit():
     """Authenticate a user using their username or email."""
-    from database import users_collection
 
     username = request.form.get("username", "").strip()
     password = request.form.get("password", "")

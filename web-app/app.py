@@ -2,6 +2,8 @@
 
 import os
 
+from bson import ObjectId
+from bson.errors import InvalidId
 from flask import (
     Flask,
     Response,
@@ -16,7 +18,6 @@ from flask_login import LoginManager
 from colors import get_analysis_status, get_color_results
 from photos import get_photo, save_photo, delete_photo
 from registration import register_bp
-from bson import ObjectId
 from database import users_collection
 from login import LoginUser, login_bp
 
@@ -39,7 +40,7 @@ def load_user(user_id):
         user = users_collection.find_one(
             {"_id": ObjectId(user_id)}
         )
-    except Exception:
+    except (InvalidId, TypeError):
         return None
 
     return LoginUser(user) if user else None

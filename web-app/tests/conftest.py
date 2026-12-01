@@ -1,5 +1,5 @@
 """Fixtures for Flask routes with isolated MongoDB calls."""
-# pylint: disable=redefined-outer-name
+# pylint: disable=redefined-outer-name, import-outside-toplevel
 
 import os
 from importlib import import_module
@@ -7,6 +7,9 @@ from unittest.mock import MagicMock, Mock, patch
 
 import pytest
 
+os.environ["MONGO_URI"] = "mongodb://localhost:27017"
+os.environ["MONGO_DB"] = "web-app-tests"
+os.environ["SECRET_KEY"] = "test-only-secret-key"
 
 @pytest.fixture(scope="session", name="mongo_client")
 def mongo_client_fixture():
@@ -28,11 +31,18 @@ def app_fixture(mongo_client):
         "MONGO_DB": "web-app-tests",
         "SECRET_KEY": "test-only-secret-key",
     }
-    with (
-        patch.dict(os.environ, config),
-        patch("pymongo.MongoClient", return_value=mongo_client),
-    ):
-        application = import_module("app").app
+
+    with patch.dict(os.environ, config):
+        with patch("pymongo.MongoClient", return_value=mongo_client):
+            import database
+            import login
+
+            database.client = mongo_client
+            database.users_collection = mongo_client["web-app-tests"]["users"]
+            login.users_collection = database.users_collection
+
+            application = import_module("app").app
+
     application.config["TESTING"] = True
     return application
 
