@@ -16,6 +16,7 @@ def test_home_redirects_to_login(client):
 def test_login_page_rejects_invalid_credentials(client):
     """Reject login attempts with invalid credentials."""
     from database import users_collection  # pylint: disable=import-outside-toplevel
+
     users_collection.find_one.return_value = None
 
     response = client.post(
