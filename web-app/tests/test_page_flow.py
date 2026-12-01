@@ -2,6 +2,7 @@
 
 import pytest
 from bson import ObjectId
+from database import users_collection
 
 IMAGE_ID = "507f1f77bcf86cd799439011"
 
@@ -14,8 +15,7 @@ def test_home_redirects_to_login(client):
 
 
 def test_login_page_rejects_invalid_credentials(client):
-    from database import users_collection
-
+    """Reject login attempts with invalid credentials."""
     users_collection.find_one.return_value = None
 
     response = client.post(
@@ -28,6 +28,7 @@ def test_login_page_rejects_invalid_credentials(client):
 
 
 def test_logout(client):
+    """Log out and redirect to the login page."""
     response = client.get("/logout")
 
     assert response.status_code == 302
