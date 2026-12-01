@@ -13,6 +13,27 @@ def test_home_redirects_to_login(client):
     assert response.headers["Location"].endswith("/login")
 
 
+def test_login_page_rejects_invalid_credentials(client):
+    from database import users_collection
+
+    users_collection.find_one.return_value = None
+
+    response = client.post(
+        "/login",
+        data={"username": "unknown", "password": "wrong"},
+    )
+
+    assert response.status_code == 200
+    assert b"Wrong username or password" in response.data
+
+
+def test_logout(client):
+    response = client.get("/logout")
+
+    assert response.status_code == 302
+    assert response.location.endswith("/login")
+
+
 @pytest.mark.parametrize(
     ("path", "content"),
     [
@@ -21,6 +42,8 @@ def test_home_redirects_to_login(client):
         ("/results.js", b"loadColors"),
     ],
 )
+
+
 def test_serves_flow_assets(client, path, content):
     """Serve the scripts and styles the linked pages need."""
     response = client.get(path)
