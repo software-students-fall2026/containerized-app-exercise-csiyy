@@ -6,11 +6,11 @@ from bson import ObjectId
 IMAGE_ID = "507f1f77bcf86cd799439011"
 
 
-def test_home_redirects_to_camera(client):
-    """Send visitors at the root URL to the camera page."""
+def test_home_redirects_to_login(client):
+    """Send visitors at the root URL to the login page."""
     response = client.get("/")
     assert response.status_code == 302
-    assert response.headers["Location"].endswith("/webcam")
+    assert response.headers["Location"].endswith("/login")
 
 
 @pytest.mark.parametrize(

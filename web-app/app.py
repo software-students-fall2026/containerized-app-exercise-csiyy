@@ -5,10 +5,10 @@ import os
 from flask import (
     Flask,
     Response,
-    redirect,
     render_template,
     request,
     send_from_directory,
+    redirect,
     url_for,
 )
 from colors import get_analysis_status, get_color_results
@@ -20,14 +20,14 @@ app.secret_key = os.environ["SECRET_KEY"]
 app.register_blueprint(register_bp)
 
 PAGE_ASSETS = (
-    "capture.css,capture.js,waiting.css,waiting.js,results.css,results.js,register.css"
+    "capture.css,capture.js,waiting.css,waiting.js,results.css,results.js,register.css, login.css"
 )
 
 
 @app.get("/")
 def home():
-    """Send visitors to the camera page."""
-    return render_template("login.html")
+    """Redirect visitors to the login page."""
+    return redirect(url_for("login"))
 
 
 @app.get("/webcam")

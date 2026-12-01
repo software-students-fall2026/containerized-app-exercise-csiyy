@@ -57,3 +57,8 @@ def user_collection(mongo_client):
     collection = mongo_client["web-app-tests"]["users"]
     collection.reset_mock(return_value=True, side_effect=True)
     return collection
+
+@pytest.fixture
+def client(app):
+    """Provide a Flask test client for route tests."""
+    return app.test_client()
