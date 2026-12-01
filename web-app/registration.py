@@ -45,4 +45,4 @@ def register_user():
         return redirect("/register")
 
     flash("Account created, please log in", "success")
-    return redirect("/register")
+    return redirect("/login")

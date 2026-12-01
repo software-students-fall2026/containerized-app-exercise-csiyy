@@ -17,6 +17,7 @@ _fake_db = mongomock.MongoClient()["test"]
 _fake_module = types.ModuleType("database")
 _fake_module.photos_collection = _fake_db["photos"]
 _fake_module.colors_collection = _fake_db["colors"]
+_fake_module.users_collection = _fake_db["users"]
 sys.modules["database"] = _fake_module
 
 
@@ -25,4 +26,5 @@ def clean_collections():
     """Empty the mock collections before every test."""
     _fake_db["colors"].delete_many({})
     _fake_db["photos"].delete_many({})
+    _fake_db["users"].delete_many({})
     yield

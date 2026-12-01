@@ -50,3 +50,10 @@ def color_collection(mongo_client):
     collection = mongo_client["web-app-tests"]["colors"]
     collection.reset_mock(return_value=True, side_effect=True)
     return collection
+
+@pytest.fixture
+def user_collection(mongo_client):
+    """Reset the mocked user collection between tests."""
+    collection = mongo_client["web-app-tests"]["users"]
+    collection.reset_mock(return_value=True, side_effect=True)
+    return collection

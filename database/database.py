@@ -15,3 +15,7 @@ db = client[os.getenv("MONGO_DB", "webcam_color_dashboard")]
 
 photos_collection = db["photos"]
 colors_collection = db["colors"]
+users_collection = db["users"]
+
+users_collection.create_index("username", unique=True)
+users_collection.create_index("email", unique=True)

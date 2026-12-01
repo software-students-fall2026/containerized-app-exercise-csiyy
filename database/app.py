@@ -9,6 +9,16 @@ app = Flask(
 def webcam():
     return render_template("capture.html")
 
+@app.get("/login")
+def login():
+    """Render the login page."""
+    return render_template("login.html")
+
+@app.get("/register")
+def register():
+    """Render the registration page."""
+    return render_template("register.html")
+
 @app.get("/<any(capture.css,capture.js,waiting.css):filename>")
 def page_asset(filename):
     return send_from_directory(app.template_folder, filename)

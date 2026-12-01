@@ -27,7 +27,7 @@ PAGE_ASSETS = (
 @app.get("/")
 def home():
     """Send visitors to the camera page."""
-    return redirect(url_for("webcam"))
+    return render_template("login.html")
 
 
 @app.get("/webcam")
@@ -35,6 +35,10 @@ def webcam():
     """Render the webcam capture page."""
     return render_template("capture.html")
 
+@app.get("/login")
+def login():
+    """Render the login page."""
+    return render_template("login.html")
 
 @app.get("/register")
 def register():
