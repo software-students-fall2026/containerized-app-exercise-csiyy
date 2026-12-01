@@ -2,39 +2,65 @@
 
 import os
 
+from bson import ObjectId
+from bson.errors import InvalidId
 from flask import (
     Flask,
     Response,
-    redirect,
     render_template,
     request,
     send_from_directory,
+    redirect,
     url_for,
 )
+from flask_login import LoginManager,login_required
+
 from colors import get_analysis_status, get_color_results
 from photos import get_photo, save_photo, delete_photo
 from registration import register_bp
+from database import users_collection
+from login import LoginUser, login_bp
 
 app = Flask(__name__, template_folder=".")
 app.secret_key = os.environ["SECRET_KEY"]
+login_manager = LoginManager()
+login_manager.init_app(app)
+login_manager.login_view = "login"
 app.register_blueprint(register_bp)
+app.register_blueprint(login_bp)
 
 PAGE_ASSETS = (
-    "capture.css,capture.js,waiting.css,waiting.js,results.css,results.js,register.css"
+    "capture.css,capture.js,waiting.css,waiting.js,results.css,results.js,register.css,login.css"
 )
 
+@login_manager.user_loader
+def load_user(user_id):
+    """Load a user from MongoDB using their ID."""
+    try:
+        user = users_collection.find_one(
+            {"_id": ObjectId(user_id)}
+        )
+    except (InvalidId, TypeError):
+        return None
+
+    return LoginUser(user) if user else None
 
 @app.get("/")
 def home():
-    """Send visitors to the camera page."""
-    return redirect(url_for("webcam"))
+    """Redirect visitors to the login page."""
+    return redirect(url_for("login"))
 
 
 @app.get("/webcam")
+@login_required
 def webcam():
     """Render the webcam capture page."""
     return render_template("capture.html")
 
+@app.get("/login")
+def login():
+    """Render the login page."""
+    return render_template("login.html")
 
 @app.get("/register")
 def register():
