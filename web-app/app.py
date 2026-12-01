@@ -13,7 +13,7 @@ from flask import (
     redirect,
     url_for,
 )
-from flask_login import LoginManager,login_required
+from flask_login import LoginManager
 
 from colors import get_analysis_status, get_color_results
 from photos import get_photo, save_photo, delete_photo
@@ -52,7 +52,6 @@ def home():
 
 
 @app.get("/webcam")
-@login_required
 def webcam():
     """Render the webcam capture page."""
     return render_template("capture.html")
