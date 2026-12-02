@@ -4,6 +4,7 @@ const palette = document.querySelector("#color-palette");
 const bar = document.querySelector("#distribution-bar");
 const message = document.querySelector("#message");
 const captureAgain = document.querySelector("#capture-again");
+const savedColors = document.querySelector("#saved-colors");
 
 captureAgain.addEventListener("click", () => {
     window.location.assign("/webcam");
@@ -72,3 +73,9 @@ async function loadColors() {
 }
 
 loadColors();
+
+if (savedColors) {
+    savedColors.addEventListener("click", () => {
+        window.location.assign("/saved-colors");
+    });
+}
