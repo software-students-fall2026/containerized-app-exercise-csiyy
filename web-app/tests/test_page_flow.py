@@ -6,11 +6,34 @@ from bson import ObjectId
 IMAGE_ID = "507f1f77bcf86cd799439011"
 
 
-def test_home_redirects_to_camera(client):
+def test_home_redirects_to_login(client):
     """Send visitors at the root URL to the camera page."""
     response = client.get("/")
     assert response.status_code == 302
-    assert response.headers["Location"].endswith("/webcam")
+    assert response.headers["Location"].endswith("/login")
+
+
+def test_login_page_rejects_invalid_credentials(client):
+    """Reject login attempts with invalid credentials."""
+    from database import users_collection  # pylint: disable=import-outside-toplevel
+
+    users_collection.find_one.return_value = None
+
+    response = client.post(
+        "/login",
+        data={"username": "unknown", "password": "wrong"},
+    )
+
+    assert response.status_code == 200
+    assert b"Wrong username or password" in response.data
+
+
+def test_logout(client):
+    """Log out and redirect to the login page."""
+    response = client.get("/logout")
+
+    assert response.status_code == 302
+    assert response.location.endswith("/login")
 
 
 @pytest.mark.parametrize(
