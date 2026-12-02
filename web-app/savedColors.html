@@ -8,18 +8,30 @@
 
     <title>Saved Colors</title>
     <link rel="stylesheet" href="{{ url_for('page_asset', filename='savedColors.css') }}">
+    <script src="{{ url_for('page_asset', filename='savedColors.js') }}" defer></script>
 </head>
 
 <body>
-
-    <div class="container" data-image-id="{{ image_id }}">
-
+    <div class="container">
         <h1>Saved Colors</h1>
-
-        <h2>Your Saved Colors</h2>
-
-        <!-- Display the five dominant colors -->
-        <div id="color-palette" class="color-palette"></div>
+        {% for palette in saved_colors %}
+        <div class="saved-palette">
+            <h3>Photo {{ loop.index }}</h3>
+            <div class="color-palette">
+                {% for color in palette.colors %}
+                <button class="color-card" type="button" data-hex="{{ color.hex }}" aria-label="Copy {{ color.hex }}">
+                    <div class="color-swatch" style="background-color: {{ color.hex }};">
+                    </div>
+                    <div class="color-hex">{{ color.hex }}</div>
+                    <div class="color-percentage"> {{ "%.1f"|format(color.percentage) }}%
+                    </div>
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+        {% else %}
+        <p>No saved colors yet.</p>
+        {% endfor %}
 
         <p id="message" aria-live="polite">
             Click on a color to copy its HEX code.
@@ -32,5 +44,4 @@
     </div>
 
 </body>
-
 </html>

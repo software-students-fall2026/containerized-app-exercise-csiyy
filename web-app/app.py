@@ -15,7 +15,7 @@ from flask import (
 )
 from flask_login import LoginManager
 
-from colors import get_analysis_status, get_color_results
+from colors import get_analysis_status, get_color_results, get_recent_colors
 from photos import get_photo, save_photo, delete_photo
 from registration import register_bp
 from database import users_collection
@@ -31,7 +31,8 @@ app.register_blueprint(login_bp)
 
 PAGE_ASSETS = (
     "capture.css,capture.js,waiting.css,waiting.js,"
-    "results.css,results.js,register.css,login.css"
+    "results.css,results.js,register.css,login.css,"
+    "savedColors.css,savedColors.js"
 )
 
 
@@ -86,6 +87,13 @@ def waiting():
 def results():
     """Render the results page."""
     return render_template("results.html", image_id=request.args.get("image_id", ""))
+
+
+@app.get("/saved-colors")
+def saved_colors():
+    """Render the saved colors page."""
+    saved = get_recent_colors()
+    return render_template("savedColors.html", saved_colors=saved)
 
 
 @app.get("/status/<image_id>")
