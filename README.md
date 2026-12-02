@@ -49,8 +49,7 @@ The secret key must be set in each new terminal session before running Docker Co
 ```bash
 docker compose up --build -d
 ```
-6. Go to http://localhost:5001/webcam in your web browser and the webapp will be running
-7. To create an account, go to http://localhost:5001/register.
+6. To create an account and start using the app, go to http://localhost:5001/register.
 
 # Instructions for the Webapp
 1. Go to http://localhost:5001/webcam in your web browser
