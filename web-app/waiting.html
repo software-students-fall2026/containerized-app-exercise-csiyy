@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Color Dashboard - Loading</title>
-    <link rel="stylesheet" href="waiting.css">
+    <link rel="stylesheet" href="{{ url_for('page_asset', filename='waiting.css') }}">
     {% if image_id %}
-    <script src="waiting.js" defer></script>
+    <script src="{{ url_for('page_asset', filename='waiting.js') }}" defer></script>
     {% endif %}
 </head>
 

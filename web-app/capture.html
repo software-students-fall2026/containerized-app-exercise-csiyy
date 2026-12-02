@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Color Dashboard - Camera</title>
-    <link rel="stylesheet" href="capture.css">
-    <script src="capture.js" defer></script>
+    <link rel="stylesheet" href="{{ url_for('page_asset', filename='capture.css') }}">
+    <script src="{{ url_for('page_asset', filename='capture.js') }}" defer></script>
 </head>
 <body>
     <main class="capture">

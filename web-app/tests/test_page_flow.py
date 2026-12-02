@@ -51,6 +51,28 @@ def test_serves_flow_assets(client, path, content):
     assert content in response.data
 
 
+@pytest.mark.parametrize(
+    ("page", "stylesheet"),
+    [
+        ("/login", "login.css"),
+        ("/register", "register.css"),
+        ("/webcam", "capture.css"),
+        ("/waiting", "waiting.css"),
+        ("/results", "results.css"),
+    ],
+)
+def test_pages_link_to_served_stylesheets(client, page, stylesheet):
+    """Use the Flask asset URL instead of a page-relative stylesheet path."""
+    environment = {"SCRIPT_NAME": "/dashboard"}
+    response = client.get(page, environ_overrides=environment)
+    assert response.status_code == 200
+    assert f'href="/dashboard/{stylesheet}"'.encode() in response.data
+
+    css = client.get(f"/{stylesheet}", environ_overrides=environment)
+    assert css.status_code == 200
+    assert css.mimetype == "text/css"
+
+
 def test_waiting_page_loads_polling_script(client):
     """Load the polling script only when there is a photo to wait for."""
     with_photo = client.get("/waiting", query_string={"image_id": IMAGE_ID})
