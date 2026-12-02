@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Saved Colors</title>
+    <link rel="stylesheet" href="{{ url_for('page_asset', filename='savedColors.css') }}">
+</head>
+
+<body>
+
+    <div class="container" data-image-id="{{ image_id }}">
+
+        <h1>Saved Colors</h1>
+
+        <h2>Your Saved Colors</h2>
+
+        <!-- Display the five dominant colors -->
+        <div id="color-palette" class="color-palette"></div>
+
+        <p id="message" aria-live="polite">
+            Click on a color to copy its HEX code.
+        </p>
+
+        <button id="capture-again" type="button">
+            Back to Webcam
+        </button>
+
+    </div>
+
+</body>
+
+</html>
