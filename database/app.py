@@ -9,7 +9,7 @@ def webcam():
     return render_template("capture.html")
 
 
-@app.get("/<any(capture.css,capture.js,waiting.css):filename>")
+@app.get("/<any(capture.css,capture.js,waiting.css,waiting.js,results.css,results.js):filename>")
 def page_asset(filename):
     return send_from_directory(app.template_folder, filename)
 
