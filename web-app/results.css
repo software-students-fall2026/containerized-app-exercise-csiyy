@@ -107,6 +107,22 @@ p {
   background-color: #1d4f85;
 }
 
+#saved-colors {
+  background-color: #2563a6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.2s;
+}
+
+#saved-colors:hover {
+  background-color: #1d4f85;
+}
+
 /* Mobile layout */
 
 @media (max-width: 600px) {

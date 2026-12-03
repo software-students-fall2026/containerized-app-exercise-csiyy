@@ -5,6 +5,7 @@ const startButton = document.querySelector("#start-camera");
 const takeButton = document.querySelector("#take-photo");
 const retakeButton = document.querySelector("#retake-photo");
 const useButton = document.querySelector("#use-photo");
+const savedColors = document.querySelector("#saved-colors");
 
 let stream = null;
 let photo = null;
@@ -174,3 +175,9 @@ window.addEventListener("pagehide", () => {
     clearPhoto();
     show("idle", "Turn on your camera to take a photo.");
 });
+
+if (savedColors) {
+    savedColors.addEventListener("click", () => {
+        window.location.assign("/saved-colors");
+    });
+}
