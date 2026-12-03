@@ -49,19 +49,23 @@ The secret key must be set in each new terminal session before running Docker Co
 ```bash
 docker compose up --build -d
 ```
-6. To create an account and start using the app, go to http://localhost:5001/register.
+6. To create an account and start using the app, go to http://localhost:5001/login.
 
 # Instructions for the Webapp
-1. Go to http://localhost:5001/webcam in your web browser
-2. Click the **Enable Camera** button 
-3. A popup will appear that asks for camera permissions. The user would click allow to be able to use the application and then the webcam will start. 
-4. The user grabs whatever they would like, hold it up to the camera and then click **Take Photo** 
-5. It will confirm the picture is good and then you can proceed or retake 
-6. Once you proceed the machine learning client will analyze the picture 
-7. A waiting screen will show while the image is being analyzed
-8. Once the results are in, you will have a results screen appear that will show the top 5 colors from your image 
-9. You can click on one of the colors to copy its hexcode to your clipboard
-10. You can click the **Capture Another Photo** button to repeat the process
+1. Go to http://localhost:5001/login in your web browser
+2. If you are a new user, click **Create an account** and register with a username and password
+3. Enter your username and password and click **Log In**
+4. Once logged in, click the **Enable Camera** button
+5. A popup will appear requesting camera permissions. Click **Allow** to grant access and start the webcam
+6. Hold whatever object you would like to analyze up to the camera and click **Take Photo**
+7. Review the captured picture and choose to either proceed or retake the photo
+8. Once you proceed, the machine learning client will analyze the picture
+9. A waiting screen will appear while the image is being analyzed
+10. Once the analysis is complete, a results screen will display the top 5 colors detected in your image
+11. Click on any of the displayed colors to copy its hexcode to your clipboard
+12. Click **View Saved Colors** to view all of your previously detected colors
+13. Click on any of your saved colors to copy its hexcode to your clipboard
+14. Click the **Back to Webcam** button to return to the webcam page and repeat the process
 
 # Database
 Our app uses **MongoDB 8.0** for the images, the images metadata, color analysis results, and registered user accounts. We have split our database into 3 collections:
